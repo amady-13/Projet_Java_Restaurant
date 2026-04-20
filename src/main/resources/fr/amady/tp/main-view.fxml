@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox prefHeight="600.0" prefWidth="900.0" spacing="10" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.amady.tp.controller.MainController">
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+        <Tab text="Prise de Commande">
+            <VBox spacing="10">
+                <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Table :" />
+                    <ComboBox fx:id="comboTables" prefWidth="150" />
+                    <Label text="Serveur :" />
+                    <ComboBox fx:id="comboClients" prefWidth="150" />
+                </HBox>
+                <HBox spacing="20" VBox.vgrow="ALWAYS">
+                    <VBox spacing="5" prefWidth="300">
+                        <Label text="Menu (Double-clic)" style="-fx-font-weight: bold;" />
+                        <ListView fx:id="listeProduits" VBox.vgrow="ALWAYS" />
+                    </VBox>
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Panier" style="-fx-font-weight: bold;" />
+                        <TableView fx:id="tablePanier" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colProduit" text="Produit" prefWidth="150" />
+                                <TableColumn fx:id="colPrix" text="Prix" prefWidth="100" />
+                            </columns>
+                        </TableView>
+                        <Button text="ENREGISTRER LA COMMANDE" onAction="#handlePasserCommande" maxWidth="Infinity" />
+                    </VBox>
+                </HBox>
+            </VBox>
+        </Tab>
+        <Tab text="État des Tables">
+            <VBox spacing="10">
+                <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                <TableView fx:id="tableGestionTables" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colIdTable" text="N° Table" prefWidth="100" />
+                        <TableColumn fx:id="colStatutTable" text="Statut" prefWidth="150" />
+                    </columns>
+                </TableView>
+                <Button text="Libérer la Table" onAction="#handleLibererTable" />
+            </VBox>
+        </Tab>
+    </TabPane>
+</VBox>
